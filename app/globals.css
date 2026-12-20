@@ -1,26 +1,638 @@
 @import "tailwindcss";
 
+@custom-variant dark-section (&:where(.on-dark, .on-dark *));
+
+@theme {
+  --color-paper: #f2f1ec;
+  --color-ink: #0d0d0f;
+  --color-graphite: #18181c;
+  --color-steel: #2a2a31;
+  --color-ash: #8b8b94;
+  /* Ash darkened to 5.26:1 on Paper — for secondary text on light surfaces */
+  --color-ash-ink: #63636b;
+  --color-accent: #5865ff;
+  /* Accent tuned for text/fills that must pass 4.5:1 */
+  --color-accent-ink: #4450e0; /* on Paper 5.35:1 */
+  --color-accent-deep: #4b55e6; /* white on it 5.61:1 */
+  --color-accent-light: #7c86ff; /* on Ink 6.2:1 */
+  --color-line: rgb(13 13 15 / 0.1);
+  --color-line-dark: #2a2a31;
+
+  --font-display: var(--font-geologica), "Arial Black", system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+  --font-mono: var(--font-jbm), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --radius-pill: 999px;
+  --container-site: 1280px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --dur-fast: 180ms;
+  --dur: 400ms;
+  --dur-slow: 900ms;
+  --glow-accent: rgb(88 101 255 / 0.35);
+  --nav-h: 72px;
+  --status-h: 34px;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink) transparent;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  [hidden] {
+    display: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* No focus outline anywhere (also overrides the browser default). Buttons and links keep their hover look on focus. */
+*:focus,
+*:focus-visible {
+  outline: none !important;
 }
+
+/* ---------- Scrollbar: thin Ink rail, diamond thumb ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0l5 5-5 5-5-5z' fill='%235865FF'/%3E%3C/svg%3E")
+      center / 8px 8px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) center / 2px 100% no-repeat;
+  min-height: 48px;
+}
+
+/* ---------- Grain (3%) ---------- */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Layout helpers ---------- */
+.container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-ash-ink);
+}
+.on-dark .eyebrow,
+.eyebrow.on-dark {
+  color: var(--color-ash);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.on-dark {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* Visible placeholder for data the client must still provide */
+.ph {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  letter-spacing: 0;
+  font-weight: 500;
+  padding: 0.05em 0.4em;
+  border: 1px dashed currentColor;
+  color: var(--color-accent-ink);
+  white-space: nowrap;
+  vertical-align: 0.08em;
+}
+.on-dark .ph {
+  color: var(--color-accent-light);
+}
+
+/* ---------- Brand diamond ---------- */
+.dia {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+/* ---------- Button: diamond slides in, turns into a square, column fills ---------- */
+.kbtn {
+  --btn-bg: var(--color-ink);
+  --btn-fg: var(--color-paper);
+  --btn-border: var(--color-ink);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+  padding: 0 26px 0 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out-expo),
+    border-color var(--dur-fast) var(--ease-out-expo);
+  -webkit-tap-highlight-color: transparent;
+}
+.kbtn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-ink);
+  --btn-border: rgb(13 13 15 / 0.25);
+}
+.on-dark .kbtn,
+.kbtn.kbtn--light {
+  --btn-bg: var(--color-paper);
+  --btn-fg: var(--color-ink);
+  --btn-border: var(--color-paper);
+}
+.on-dark .kbtn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-paper);
+  --btn-border: rgb(242 241 236 / 0.3);
+}
+.kbtn--sm {
+  height: 40px;
+  padding: 0 18px 0 16px;
+  font-size: 14px;
+}
+.kbtn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-accent-deep);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 420ms var(--ease-out-expo);
+}
+.kbtn__mark {
+  width: 8px;
+  height: 8px;
+  margin-right: 0;
+  background: currentColor;
+  flex: none;
+  opacity: 0;
+  transform: translateX(-14px) rotate(45deg) scale(0.6);
+  transition:
+    transform 200ms var(--ease-out-expo),
+    opacity 200ms var(--ease-out-expo),
+    margin 200ms var(--ease-out-expo);
+}
+.kbtn__label {
+  position: relative;
+  transition: transform 200ms var(--ease-out-expo);
+}
+@media (hover: hover) {
+  .kbtn:hover .kbtn__fill {
+    transform: scaleY(1);
+  }
+  .kbtn:hover {
+    color: #fff;
+    border-color: var(--color-accent-deep);
+  }
+  .kbtn:hover .kbtn__mark {
+    opacity: 1;
+    margin-right: 10px;
+    transform: translateX(0) rotate(90deg) scale(1);
+    transition-delay: 0ms, 0ms, 0ms;
+  }
+}
+.kbtn:focus-visible .kbtn__fill,
+.kbtn:active .kbtn__fill {
+  transform: scaleY(1);
+}
+.kbtn:focus-visible,
+.kbtn:active {
+  color: #fff;
+  border-color: var(--color-accent-deep);
+}
+.kbtn:focus-visible .kbtn__mark,
+.kbtn:active .kbtn__mark {
+  opacity: 1;
+  margin-right: 10px;
+  transform: translateX(0) rotate(90deg) scale(1);
+}
+
+/* ---------- Link: underline draws left → right, ends in a mini diamond ---------- */
+.klink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 380ms var(--ease-out-expo);
+}
+.klink::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--color-accent);
+  transform: rotate(45deg) scale(0);
+  transition: transform 240ms var(--ease-spring) 120ms;
+}
+@media (hover: hover) {
+  .klink:hover {
+    background-size: 100% 1px;
+  }
+  .klink:hover::after {
+    transform: rotate(45deg) scale(1);
+  }
+}
+.klink:focus-visible {
+  background-size: 100% 1px;
+}
+.klink:focus-visible::after {
+  transform: rotate(45deg) scale(1);
+}
+
+/* ---------- Diamond list ---------- */
+.dlist {
+  display: grid;
+  gap: 10px;
+}
+.dlist li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  align-items: baseline;
+  gap: 10px;
+}
+.dlist li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--color-accent);
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  background: rgb(242 241 236 / 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.on-dark .chip {
+  border-color: var(--color-steel);
+  background: rgb(24 24 28 / 0.72);
+}
+
+/* ---------- Hero line masks ----------
+   SplitText wraps each line in an overflow:clip mask; with leading 0.95 the clip cut
+   descenders (g, p, y). Extend the clip box with padding, cancel it with negative margin. */
+.hero-line-mask {
+  padding: 0.06em 0.04em 0.2em;
+  margin: -0.06em -0.04em -0.2em;
+}
+
+/* ---------- Custom cursor ---------- */
+.kcursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+  /* Paper-coloured shape inverted against whatever is underneath: light on dark, dark on light,
+     over sections, screenshots and the 3D canvas alike. Accent states below opt out. */
+  mix-blend-mode: difference;
+}
+.kcursor:is([data-state="link"], [data-state="case"]) {
+  mix-blend-mode: normal;
+}
+.kcursor__shape {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--color-paper);
+  background: transparent;
+  transform: rotate(45deg);
+  transition:
+    width 300ms var(--ease-out-expo),
+    height 300ms var(--ease-out-expo),
+    background-color 200ms var(--ease-out-expo),
+    border-color 200ms var(--ease-out-expo),
+    transform 300ms var(--ease-out-expo),
+    opacity 200ms;
+  display: grid;
+  place-items: center;
+}
+.kcursor__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 200ms;
+  white-space: nowrap;
+}
+.kcursor[data-state="link"] .kcursor__shape {
+  width: 22px;
+  height: 22px;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.kcursor[data-state="case"] .kcursor__shape {
+  width: 96px;
+  height: 40px;
+  transform: rotate(0deg);
+  background: var(--color-accent-deep);
+  border-color: var(--color-accent-deep);
+}
+.kcursor[data-state="case"] .kcursor__label {
+  opacity: 1;
+}
+.kcursor[data-state="hidden"] .kcursor__shape {
+  opacity: 0;
+}
+/* Text fields: the diamond turns into the column from the mark (an I-beam). */
+.kcursor[data-state="text"] .kcursor__shape {
+  width: 2px;
+  height: 22px;
+  transform: rotate(0deg);
+  background: var(--color-paper);
+  border-color: var(--color-paper);
+  border-width: 0;
+}
+/* While the custom cursor runs, the system cursor never shows — buttons, links, drag handles included. */
+html.has-kcursor,
+html.has-kcursor *,
+html.has-kcursor *::before,
+html.has-kcursor *::after {
+  cursor: none !important;
+}
+@media (hover: none), (pointer: coarse) {
+  .kcursor {
+    display: none;
+  }
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ---------- Bento spotlight ---------- */
+.spot {
+  --mx: 50%;
+  --my: 50%;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgb(88 101 255 / 0.09), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease-out-expo);
+}
+.spot:hover::before {
+  opacity: 1;
+}
+.spot .corner-dia {
+  transition: transform 600ms var(--ease-spring);
+}
+.spot:hover .corner-dia,
+.spot:focus-within .corner-dia {
+  transform: rotate(135deg);
+}
+
+/* ---------- Bento visual animations (CSS, cheap) ---------- */
+@keyframes wf-in {
+  0%,
+  8% {
+    transform: scaleX(0);
+  }
+  30%,
+  86% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+.wf-bar {
+  transform-origin: 0 50%;
+  animation: wf-in 6s var(--ease-out-expo) infinite;
+}
+@keyframes typing {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.typing span {
+  animation: typing 1s infinite;
+}
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ---------- Cases: the stage takes whatever height the pinned screen leaves ---------- */
+.cases-pin {
+  --stage-h: clamp(280px, calc(100svh - 440px), 640px);
+}
+@media (min-width: 768px) and (max-height: 820px) {
+  .cases-pin {
+    --stage-h: clamp(260px, calc(100svh - 385px), 640px);
+  }
+  .cases-title {
+    font-size: 64px;
+  }
+  .cases-cap {
+    font-size: min(2.6vw, 32px);
+  }
+}
+
+/* ---------- Case window: long pages scroll inside while the card is active ---------- */
+.shot-inner,
+.shot-thumb {
+  transition: transform 7s cubic-bezier(0.45, 0, 0.2, 1) 0.5s;
+}
+.case-card:is(:hover, :focus-within, [data-active]) .shot-inner {
+  transform: translateY(var(--shot-shift, -60%));
+}
+.case-card:is(:hover, :focus-within, [data-active]) .shot-thumb {
+  transform: translateY(var(--thumb-shift, 0%));
+}
+
+/* Case sheet rises from the bottom edge (it is anchored there, so only the y offset animates). */
+@keyframes sheetUp {
+  from {
+    translate: 0 40px;
+    opacity: 0;
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Status bar ---------- */
+.statusbar {
+  height: var(--status-h);
+}
+
+/* ---------- Preloader fallback: never block content if JS fails ---------- */
+@keyframes preloader-fallback {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.preloader {
+  animation: preloader-fallback 0.3s 4s forwards;
+}
+
+/* ---------- Float (chips) ---------- */
+@keyframes levitate {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+.levitate {
+  animation: levitate 5s ease-in-out infinite;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .shot-inner,
+  .shot-thumb {
+    transform: none !important;
+  }
+}
+
+/* ---------- FAQ height animation ---------- */
+@keyframes faq-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+@keyframes faq-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+.faq-content[data-state="open"] {
+  animation: faq-down 450ms var(--ease-out-expo);
+}
+.faq-content[data-state="closed"] {
+  animation: faq-up 300ms var(--ease-out-expo);
+}
+

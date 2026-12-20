@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "title": "Krakow Studio — 3D landing page in 1 day, $139",
+    "description": "A new-cycle web studio. An Awwwards-level 3D landing page in 1 day for a fixed $139. Turnkey websites, Telegram bots and Mini Apps, web services and platforms.",
+    "ogOffer": "3D landing page in 1 day — $139",
+    "ogSub": "Fixed price · No extras · Turnkey"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "services": "Services",
+    "cases": "Work",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "telegram": "Message on Telegram",
+    "telegramShort": "Telegram",
+    "home": "Krakow Studio — home",
+    "switchLang": "Русская версия",
+    "langLabel": "RU"
+  },
+  "status": {
+    "studio": "KRAKOW STUDIO",
+    "now": "now",
+    "ready": "your landing page is ready in",
+    "readyHint": "Message us now and your landing page is live by this time tomorrow",
+    "progress": "Scroll progress",
+    "sections": {
+      "hero": "home",
+      "services": "services",
+      "story": "24h build",
+      "cases": "work",
+      "pricing": "pricing",
+      "process": "process",
+      "manifesto": "manifesto",
+      "contact": "brief",
+      "faq": "faq",
+      "cta": "start",
+      "footer": "contact"
+    }
+  },
+  "hero": {
+    "eyebrow": "◆ A new-cycle web studio",
+    "title1": "A 3D landing page in a day?",
+    "title2": "Done.",
+    "sub": "We build websites that bring in leads, not just pictures in a browser.",
+    "ctaPrimary": "Message on Telegram",
+    "ctaSecondary": "See our work",
+    "guarantees": [
+      "Fixed price",
+      "No extras",
+      "Turnkey"
+    ],
+    "kpi": [
+      {
+        "value": "1",
+        "label": "day per landing"
+      },
+      {
+        "value": "$139",
+        "label": "fixed price"
+      },
+      {
+        "value": "30+",
+        "label": "projects"
+      }
+    ],
+    "chips": [
+      "Lead received",
+      "Lighthouse 98",
+      "Responsive ✓",
+      "Live in 24h"
+    ],
+    "markAlt": "Krakow Studio mark: a rectangle and a diamond"
+  },
+  "marquee": [
+    "3D landing pages",
+    "Telegram bots",
+    "Mini Apps",
+    "Platforms",
+    "Admin panels",
+    "Next.js",
+    "React",
+    "Three.js",
+    "SEO",
+    "Analytics"
+  ],
+  "services": {
+    "eyebrow": "◆ 01 / Services",
+    "title": "Four formats. One goal: leads.",
+    "flag": "Flagship",
+    "landing": {
+      "title": "Landing in a day",
+      "price": "$139",
+      "desc": "An Awwwards-level 3D landing page. Fixed price, no extras.",
+      "includesTitle": "What's included",
+      "includes": [
+        "Unique 3D design and animation",
+        "Lead form",
+        "Admin panel for leads",
+        "Responsive layout",
+        "Analytics"
+      ]
+    },
+    "site": {
+      "title": "Turnkey website",
+      "price": "from $150",
+      "desc": "Multi-page, corporate, portfolio. Design + development.",
+      "pages": [
+        "Home",
+        "Services",
+        "About",
+        "Contact"
+      ]
+    },
+    "bot": {
+      "title": "Telegram Bot / Mini App",
+      "price": "Bot from $120 · Mini App from $150",
+      "desc": "Shops, services and automation inside Telegram.",
+      "chat": [
+        "/start",
+        "What would you like to order?",
+        "Landing page",
+        "Order received ◆"
+      ]
+    },
+    "platform": {
+      "title": "Web service / platform",
+      "price": "from $200",
+      "desc": "Large turnkey projects: frontend, backend, admin panel.",
+      "dash": [
+        "Balance",
+        "Transactions",
+        "Online"
+      ]
+    },
+    "discuss": "Discuss"
+  },
+  "story": {
+    "eyebrow": "◆ 02 / The build",
+    "title": "A website in 24 hours",
+    "lead": "Keep scrolling: two shapes assemble into a finished landing page.",
+    "timerLabel": "Build time",
+    "chapters": [
+      {
+        "title": "Structure",
+        "time": "00:00–06:00",
+        "text": "The column breaks into blocks that assemble into a page wireframe. Every block leads to one goal: a lead.",
+        "hotspots": [
+          "Structure built for conversion",
+          "CTA above the fold"
+        ]
+      },
+      {
+        "title": "Design and 3D",
+        "time": "06:00–18:00",
+        "text": "The diamond splits and colours the wireframe. Grey blocks get typography, a 3D object and animation appear.",
+        "hotspots": [
+          "Unique 3D design",
+          "Animation without losing speed"
+        ]
+      },
+      {
+        "title": "Launch",
+        "time": "18:00–24:00",
+        "text": "The site goes live on desktop, tablet and phone. Form leads land in the admin panel, analytics is connected.",
+        "hotspots": [
+          "Form → leads in the admin",
+          "Analytics"
+        ]
+      }
+    ],
+    "lead1": "+1 lead",
+    "leadsLabel": "leads in demo",
+    "demoNote": "Process demo, not real data"
+  },
+  "cases": {
+    "eyebrow": "◆ 03 / Work",
+    "title": "Shipped",
+    "task": "Task",
+    "done": "Delivered",
+    "open": "Open",
+    "close": "Close",
+    "shotPlaceholder": "Screenshot coming soon",
+    "similar": "I want a similar project",
+    "items": [
+      {
+        "id": "fragblock",
+        "tag": "Landing in a day",
+        "title": "FRAGBLOCK — Minecraft and CS2 server hosting",
+        "task": "A landing page for game server hosting: your own Minecraft or CS2 server in 60 seconds.",
+        "done": [
+          "Built in 1 day",
+          "3D voxel island on the first screen",
+          "Live server status chips",
+          "RU / EN switch"
+        ],
+        "year": "",
+        "stack": []
+      },
+      {
+        "id": "cirra",
+        "tag": "Landing in a day",
+        "title": "CIRRA — testnet airdrop landing page",
+        "task": "A landing page for an incentivized testnet: missions, nodes and a reward pool for early participants.",
+        "done": [
+          "Built in 1 day",
+          "3D scene: a drop crate on a parachute",
+          "Sky with clouds and live network status",
+          "RU / EN switch"
+        ],
+        "year": "",
+        "stack": []
+      },
+      {
+        "id": "qwins",
+        "tag": "Hosting",
+        "title": "Qwins — hosting provider website",
+        "task": "A website for the qwins.co hosting provider.",
+        "done": [
+          "Theme and language switching",
+          "Instant page transitions",
+          "SEO",
+          "Responsive layout"
+        ],
+        "year": "2024",
+        "stack": [
+          "Next.js",
+          "Tailwind",
+          "Framer Motion"
+        ]
+      },
+      {
+        "id": "csbazaar",
+        "tag": "Gaming / CS2",
+        "title": "CSBAZAAR — CS2 trading platform",
+        "task": "A CS2 trading platform: frontend from scratch, wired to the client's server.",
+        "done": [
+          "Frontend from scratch",
+          "Telegram login",
+          "Integration with the client's server",
+          "Backend improvements"
+        ],
+        "year": "2024",
+        "stack": [
+          "React",
+          "TypeScript",
+          "Recharts"
+        ]
+      },
+      {
+        "id": "hashprofit",
+        "tag": "Crypto",
+        "title": "HashProfit — hash key marketplace",
+        "task": "A hash key resale platform with its own payment system.",
+        "done": [
+          "Payment system from scratch",
+          "Blockchain transactions",
+          "Balances",
+          "Admin panel"
+        ],
+        "year": "2025",
+        "stack": [
+          "React",
+          "Django",
+          "Web3"
+        ]
+      },
+      {
+        "id": "hashix",
+        "tag": "Platform",
+        "title": "Hashix — mining simulation platform",
+        "task": "A mining simulation platform with subscriptions and referrals.",
+        "done": [
+          "Subscriptions",
+          "Real-time profit calculation",
+          "Referral program",
+          "Admin with breakdown mechanics"
+        ],
+        "year": "2025",
+        "stack": [
+          "React",
+          "Django",
+          "PostgreSQL"
+        ]
+      }
+    ],
+    "stack": "Stack",
+    "shotAlt": "Project screenshot"
+  },
+  "pricing": {
+    "eyebrow": "◆ 04 / Pricing",
+    "title": "You know the price before we start.",
+    "offerTitle": "Landing page in 1 day",
+    "fixed": "Fixed price. No extras.",
+    "includes": [
+      "Unique 3D design and animation",
+      "Lead form",
+      "Admin panel for leads",
+      "Responsive layout",
+      "Analytics"
+    ],
+    "cta": "Order a landing page",
+    "rows": [
+      {
+        "title": "Turnkey website",
+        "desc": "Multi-page, corporate, portfolio",
+        "price": "from $150"
+      },
+      {
+        "title": "Telegram bot",
+        "desc": "Shops, services, automation",
+        "price": "from $120"
+      },
+      {
+        "title": "Telegram Mini App",
+        "desc": "An app inside Telegram",
+        "price": "from $150"
+      },
+      {
+        "title": "Web service / platform",
+        "desc": "Frontend, backend, admin panel",
+        "price": "from $200"
+      }
+    ],
+    "discuss": "Discuss"
+  },
+  "process": {
+    "eyebrow": "◆ 05 / How we work",
+    "title": "Three steps to a finished site.",
+    "steps": [
+      {
+        "title": "Message us on Telegram",
+        "text": "In short: what you sell and to whom. No ten-page briefs."
+      },
+      {
+        "title": "We fix the scope and price",
+        "text": "We agree scope and cost before we start. 50% prepayment, and the clock starts."
+      },
+      {
+        "title": "Demo and handover",
+        "text": "We show you a demo. After the remaining 50%, you get the finished site with a lead form, admin panel and analytics."
+      }
+    ]
+  },
+  "manifesto": {
+    "eyebrow": "◆ 06 / Manifesto",
+    "before": "We don't just make websites. Our goal is",
+    "accent": "conversion,",
+    "after": "not a picture in a browser."
+  },
+  "form": {
+    "eyebrow": "◆ 07 / Brief",
+    "title": "Tell us about the task.",
+    "lead": "We reply on Telegram. The fastest way is to message us directly.",
+    "typeLabel": "Project type",
+    "types": [
+      "Landing",
+      "Website",
+      "Bot / Mini App",
+      "Platform"
+    ],
+    "contactLabel": "Your Telegram",
+    "contactPlaceholder": "@username",
+    "descLabel": "The task in short",
+    "descPlaceholder": "What you sell, to whom, whether you have a design or code",
+    "submit": "Send brief",
+    "sending": "Sending…",
+    "success": "Brief sent. We'll reply on Telegram.",
+    "again": "Send another",
+    "fast": "Fast lane",
+    "fastText": "Message us directly — @metanomiya",
+    "response": "Average response time: under an hour",
+    "errors": {
+      "type": "Choose a project type",
+      "contact": "Enter your Telegram as @username",
+      "desc": "Describe the task in at least 10 characters",
+      "server": "Couldn't send the brief. Message us on Telegram: @metanomiya"
+    }
+  },
+  "faq": {
+    "eyebrow": "◆ 08 / FAQ",
+    "title": "The essentials.",
+    "items": [
+      {
+        "q": "Really in 1 day?",
+        "a": "Yes. A landing page in 1 day is our flagship format at a fixed $139. The clock starts when the 50% prepayment arrives."
+      },
+      {
+        "q": "What do you need from me?",
+        "a": "Message @metanomiya on Telegram. Three things are enough to start: the topic, the name, and where to send your customers. Any extra materials — logo, copy, photos — are welcome."
+      },
+      {
+        "q": "What's included in $139 and what isn't?",
+        "a": "Included: unique 3D design and animation, lead form, admin panel for leads, responsive layout, analytics. Not included: domain and hosting."
+      },
+      {
+        "q": "How many revisions?",
+        "a": "3 revisions are included. Each one after that is priced separately, depending on complexity."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "In crypto, via lolz.live or Telegram CryptoBot. 50/50 scheme: 50% prepayment → we show you a demo → the remaining 50% → we hand over the finished site."
+      },
+      {
+        "q": "Do you work with someone else's code?",
+        "a": "Yes. On the CS2 trading platform, for example, we integrated the frontend with the client's server and improved their backend."
+      }
+    ]
+  },
+  "cta": {
+    "title1": "A 3D landing page in a day?",
+    "title2": "Done.",
+    "timer": "Message us now and your landing page is ready in"
+  },
+  "footer": {
+    "motto": "Speed. Quality. Control.",
+    "contact": "Contact",
+    "sign": "By Krakow.",
+    "rights": "Krakow Studio"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "The diamond fell out of the logo.",
+    "text": "This page doesn't exist. Drag the diamond back into place to unlock the way home.",
+    "keyboard": "Put the diamond back",
+    "home": "Back to home"
+  },
+  "misc": {
+    "tabAway": "◆ Your landing page is waiting",
+    "konamiRestore": "Put it back together",
+    "placeholder": "[TBD]"
+  }
+}

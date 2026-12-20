@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Krakow Studio — сайт студии
 
-## Getting Started
+Одностраничный продающий сайт «3D-лендинг за 1 день, $139». RU (по умолчанию, `/`) и EN (`/en`).
 
-First, run the development server:
+Next.js 16 (App Router), TypeScript strict, Tailwind v4, React Three Fiber + drei, GSAP + Lenis, next-intl.
+
+## Запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run build
+npm start          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Разработка: `npm run dev`. Проверки: `npx tsc --noEmit`, `npm run lint`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Переменные окружения
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Скопируйте `.env.example` в `.env.local`.
 
-## Learn More
+| Переменная | Зачем |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Боевой домен для canonical, hreflang, sitemap и OG. По умолчанию `https://krakow.work`. |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Пересылка заявок с формы в Telegram (бот @KrakowRobot, группа «Leads — Krakow Studio», id `-5031117676`). Id группы отрицательный; число без минуса тоже сработает, сервер подберёт форму сам. Если группу превратить в супергруппу (публичная ссылка, темы), id сменится на `-100…` — его нужно обновить. Без переменных `/api/lead` принимает заявку, пишет её в лог и отвечает `delivered: false`. |
 
-To learn more about Next.js, take a look at the following resources:
+## Переключение языка
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Круглый флаг в шапке показывает текущий язык. По клику монетка переворачивается, и тексты меняются на месте, без перезагрузки страницы.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Что сохраняется.** Позиция прокрутки, 3D-сцены, курсор и плавный скролл.
+- **Загрузка второго языка.** Он подгружается отдельным файлом (~4 КБ gzip) при наведении или фокусе на флаг. До этого он не скачивается.
+- **Адрес страницы.** URL меняется на `/en` или `/` через `history.replaceState`, новой записи в истории нет.
+- **Обычная ссылка.** Флаг остаётся настоящей ссылкой, поэтому поисковики и браузеры без JS получают отдельные страницы `/` и `/en`.
+- **404.** На этой странице переключение идёт обычной навигацией.
 
-## Deploy on Vercel
+Код: `components/i18n/Copy.tsx` (контекст и `switchTo`), `components/i18n/HomeSections.tsx`, `components/ui/LangSwitch.tsx`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## QA
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`?tier=high|mid|low` фиксирует уровень качества 3D и отключает авто-понижение. Это удобно для скриншотов и слабых машин.
+Скриншоты самопроверки лежат в `docs/qa/`.
+
+## Где менять контент
+
+Все тексты хранятся в `messages/ru.json` и `messages/en.json`. Значения `[уточнить]` выводятся на сайте видимой пунктирной плашкой. Это сделано намеренно: данные не выдумывались.
+
+Скриншоты кейсов лежат в `public/cases/` (WebP 720 px и полный размер, у Qwins видео WebM + MP4). Привязка к кейсу задаётся по `id` в карточке, таблица `SHOTS` находится в `components/sections/Cases.tsx`. Если для кейса нет файла, показывается серый плейсхолдер.
+
+Карточка кейса — это сцена с размытым цветом самого проекта (поле `glow`: превью 48×24 px, встроено в код, ~100 байт) и окном браузера 2:1 в центре. Страница выше 2:1 сама прокручивается внутри окна, пока карточка на экране, рядом движется полоса прокрутки. В окне кейса страница показана целиком. Новый кейс: положить `id-720.webp` и `id-1440.webp`, добавить строку в `SHOTS` (размеры исходника и `glow` — его можно получить через sharp: `resize(48, 24).blur(2.2).webp()` → base64).
+
+## Ссылки в Telegram
+
+Кнопки заказа открывают чат @metanomiya с готовым сообщением (пресеты Telegram Business), язык — по странице. Ссылки — в `TELEGRAM_PRESETS` в `lib/utils.ts`:
+- `landing` — лендинг за день: первый экран, карточка $139, финальный блок, «Хочу похожий проект» у кейсов FRAGBLOCK и CIRRA (список `DAY_LANDINGS` в `Cases.tsx`);
+- `project` — всё остальное: кнопка в шапке, «Обсудить» в услугах и ценах, «Хочу похожий проект» у остальных кейсов, «Быстрый путь» у формы, ссылка в подвале, контакт в JSON-LD (предложение $139 в JSON-LD ведёт на `landing`).
+
+Прямых ссылок на профиль `t.me/metanomiya` на сайте нет — только пресеты; ник остаётся видимым текстом.
+
+## Аналитика
+
+Подключена Яндекс Метрика, счётчик `115230192` (`components/analytics/Metrika.tsx`).
+
+- **Параметры счётчика.** `webvisor`, `clickmap`, `trackLinks` и `accurateTrackBounce` включены.
+- **Загрузка.** Счётчик загружается в простое браузера после загрузки страницы, чтобы не тормозить первый экран.
+- **Смена языка.** При переключении языка без перезагрузки отправляется `hit`.
+- **Цели.** Создайте в Метрике цели типа «JavaScript-событие» с идентификаторами:
+  - `telegram_click` — любой клик по ссылке на Telegram;
+  - `lead_form` — успешно отправленная форма.
+- **Вебвизор и форма.** Поля формы скрыты от Вебвизора: классы `ym-hide-content` и `ym-disable-keys`.
+- **Отключение.** `NEXT_PUBLIC_YM_ID=""`, например на тестовом домене.
+
+## Что ещё нужно
+
+- **Политика обработки персональных данных и согласие в форме (152-ФЗ).** Форма и Метрика с Вебвизором собирают персональные данные. Для этого нужны оператор данных (ИП или ООО, ФИО или название, ИНН/ОГРН) и контактный email.
+- **Хостинг.** От него зависит инструкция по выкладке.
+- **Чип «Lighthouse 98».** Значение взято из брифа, сверить с замером на krakow.work после выкладки.
